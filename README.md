@@ -1,5 +1,7 @@
 # email-automation-kit
 
+[![Tests](https://github.com/xx6708603-sys/email-automation-kit/actions/workflows/tests.yml/badge.svg)](https://github.com/xx6708603-sys/email-automation-kit/actions/workflows/tests.yml) ![License: MIT](https://img.shields.io/badge/license-MIT-green) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)
+
 Zero-dependency Python 3.11+ toolkit for bulk-email automation workflows:
 mail merge, recipient cleaning, a rate-limited **simulated** send queue,
 open/click analytics, and bounce suppression. It never sends real email —
