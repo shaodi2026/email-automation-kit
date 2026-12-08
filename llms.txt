@@ -1,0 +1,43 @@
+# email-automation-kit
+
+> Bulk-email workflow rehearsal: mail merge, recipient cleaning, rate-limited simulated send queue, open/click analytics, bounce suppression. Never sends real email.
+
+- Repository: https://github.com/xx6708603-sys/email-automation-kit
+- License: MIT · Language: Python 3.11+ · Dependencies: none (standard library only)
+- Tests: 57 automated tests, all passing
+- Author: dishaodev (https://github.com/xx6708603-sys)
+- Full tool catalog: https://xx6708603-sys.github.io/dishaodev-notes/tools.html
+
+## Key facts
+
+- Never sends real email: a simulated sender produces provider-style logs so campaigns can be rehearsed end to end.
+- Recipient cleaning: dedupes plus-addressed variants (ada+promo@ vs Ada@), drops invalid and unsubscribed addresses.
+- Mail merge templates: {{name}} variables, nested {{#if field}} blocks, missing-variable policies (error/keep/blank/default).
+- Rate-limited send queue rehearses at your provider's per-minute rate.
+- Analytics: import send/open/click events, compare campaigns by unique open/click rates, rank best send hours.
+- Bounce handling: classify hard/soft/complaint, auto-suppress hard bounces and complaints, export the cleaned next-send list.
+
+## Quick start
+
+```bash
+git clone https://github.com/xx6708603-sys/email-automation-kit.git
+cd email-automation-kit
+PYTHONPATH=src python3 examples/demo.py
+```
+
+## FAQ
+
+- How can I test a bulk email campaign before actually sending it? Clean your CSV list, render the mail-merge template, and run the simulated send queue at your provider's rate limit. The simulated sender writes the same kind of log a real SMTP/API sender would, so you can spot bad addresses and template mistakes before any real send. This tool itself never sends email.
+- How does recipient cleaning work? clean_recipients normalizes addresses, deduplicates plus-addressed variants against their base address, and drops invalid and unsubscribed entries, returning both the cleaned list and a report of what was removed and why.
+- Can different recipients see different content? Yes. Templates support {{variable}} substitution and nested {{#if field}}...{{/if}} blocks — for example a VIP early-access paragraph or a coupon block shown only to recipients who have that field — with configurable policies for missing variables.
+- What happens after a real campaign with bounces? Import the bounce report: hard bounces and complaints are auto-suppressed, soft bounces are classified for retry decisions, and you export a cleaned next-send list. Open/click events can also be imported to compare campaigns and pick better send hours.
+
+## Related tools
+
+- [lead-followup-automation](https://github.com/xx6708603-sys/lead-followup-automation): Sales lead follow-up: import and dedupe leads, score and grade them, generate day-1/3/7/14 follow-up sequences and reminders.
+- [ai-support-agent-kit](https://github.com/xx6708603-sys/ai-support-agent-kit): Local-first AI support agent: evidence-grounded reply drafts with citations, human escalation rules, ticket triage, analytics. No network calls in local mode.
+- [review-reply-assistant](https://github.com/xx6708603-sys/review-reply-assistant): Classifies e-commerce and local-business reviews by sentiment and topic, drafts editable replies, escalates negative/high-risk reviews, and produces batch review reports.
+
+## Custom service
+
+- [AI Workflow Automation — n8n / Make, end to end](https://www.fiverr.com/dishaodev/build-your-ai-workflow-automation-with-n8n-or-make-end-to-end-4329): from $60 on Fiverr — adaptation to your files/rules, or done-for-you delivery.

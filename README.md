@@ -174,3 +174,21 @@ analytics, and suppression unchanged.
 
 MIT — see [LICENSE](LICENSE). Changes are tracked in
 [CHANGELOG.md](CHANGELOG.md).
+
+
+## FAQ
+### How can I test a bulk email campaign before actually sending it?
+
+Clean your CSV list, render the mail-merge template, and run the simulated send queue at your provider's rate limit. The simulated sender writes the same kind of log a real SMTP/API sender would, so you can spot bad addresses and template mistakes before any real send. This tool itself never sends email.
+### How does recipient cleaning work?
+
+clean_recipients normalizes addresses, deduplicates plus-addressed variants against their base address, and drops invalid and unsubscribed entries, returning both the cleaned list and a report of what was removed and why.
+### Can different recipients see different content?
+
+Yes. Templates support {{variable}} substitution and nested {{#if field}}...{{/if}} blocks — for example a VIP early-access paragraph or a coupon block shown only to recipients who have that field — with configurable policies for missing variables.
+### What happens after a real campaign with bounces?
+
+Import the bounce report: hard bounces and complaints are auto-suppressed, soft bounces are classified for retry decisions, and you export a cleaned next-send list. Open/click events can also be imported to compare campaigns and pick better send hours.
+---
+
+*Need this adapted to your files and rules, or done for you? Custom service: [AI Workflow Automation — n8n / Make, end to end](https://www.fiverr.com/dishaodev/build-your-ai-workflow-automation-with-n8n-or-make-end-to-end-4329) (from $60). Related open-source tools: [lead-followup-automation](https://github.com/xx6708603-sys/lead-followup-automation), [ai-support-agent-kit](https://github.com/xx6708603-sys/ai-support-agent-kit), [review-reply-assistant](https://github.com/xx6708603-sys/review-reply-assistant).*
