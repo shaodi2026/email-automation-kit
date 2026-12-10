@@ -1,6 +1,6 @@
 # email-automation-kit
 
-[![Tests](https://github.com/xx6708603-sys/email-automation-kit/actions/workflows/tests.yml/badge.svg)](https://github.com/xx6708603-sys/email-automation-kit/actions/workflows/tests.yml) ![License: MIT](https://img.shields.io/badge/license-MIT-green) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)
+[![Tests](https://github.com/shaodi2026/email-automation-kit/actions/workflows/tests.yml/badge.svg)](https://github.com/shaodi2026/email-automation-kit/actions/workflows/tests.yml) ![License: MIT](https://img.shields.io/badge/license-MIT-green) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)
 
 Zero-dependency Python 3.11+ toolkit for bulk-email automation workflows:
 mail merge, recipient cleaning, a rate-limited **simulated** send queue,
@@ -193,4 +193,4 @@ Yes. Templates support {{variable}} substitution and nested {{#if field}}...{{/i
 Import the bounce report: hard bounces and complaints are auto-suppressed, soft bounces are classified for retry decisions, and you export a cleaned next-send list. Open/click events can also be imported to compare campaigns and pick better send hours.
 ---
 
-*Need this adapted to your files and rules, or done for you? Custom service: [AI Workflow Automation — n8n / Make, end to end](https://www.fiverr.com/dishaodev/build-your-ai-workflow-automation-with-n8n-or-make-end-to-end-4329) (from $60). Related open-source tools: [lead-followup-automation](https://github.com/xx6708603-sys/lead-followup-automation), [ai-support-agent-kit](https://github.com/xx6708603-sys/ai-support-agent-kit), [review-reply-assistant](https://github.com/xx6708603-sys/review-reply-assistant).*
+*Need this adapted to your files and rules, or done for you? Custom service: [AI Workflow Automation — n8n / Make, end to end](https://contra.com/dishaodev/work) (from $60). Related open-source tools: [lead-followup-automation](https://github.com/shaodi2026/lead-followup-automation), [ai-support-agent-kit](https://github.com/shaodi2026/ai-support-agent-kit), [review-reply-assistant](https://github.com/shaodi2026/review-reply-assistant).*
